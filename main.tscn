@@ -154,6 +154,7 @@ offset_left = 21.0
 offset_top = -51.0
 offset_right = 52.0
 offset_bottom = -20.0
+timer_time = 90.0
 
 [node name="ScoreLabel" parent="." unique_id=1871858121 instance=ExtResource("16_2cqfq")]
 z_index = 2
