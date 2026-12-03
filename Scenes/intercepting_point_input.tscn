@@ -78,13 +78,13 @@ theme_override_font_sizes/font_size = 30
 text = "Correct Tile: "
 
 [node name="IsSlopeCorrectLabel" type="Label" parent="." unique_id=701846161]
-offset_left = 107.0
+offset_left = 114.0
 offset_top = 285.0
-offset_right = 325.0
+offset_right = 332.0
 offset_bottom = 312.0
 theme_override_fonts/font = ExtResource("4_3tm8s")
 theme_override_font_sizes/font_size = 30
-text = "Correct Slope: "
+text = "Correct Point: "
 
 [node name="TileCorrect" type="Sprite2D" parent="." unique_id=166636998]
 texture_filter = 1
