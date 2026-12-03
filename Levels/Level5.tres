@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://oelvhwr57ayq"]
+
+[ext_resource type="Script" uid="uid://defdxb5wfwig3" path="res://Scripts/Level.gd" id="1_2g36j"]
+
+[resource]
+script = ExtResource("1_2g36j")
+intercept_solution = Vector2(0.4, 3.2)
+Worm1Length = 70.0
+Slope1 = Vector2(0.5, 4)
+Worm2Length = 70.0
+Slope2 = Vector2(4, 2)
+YIntercept2 = 3
+metadata/_custom_type_script = "uid://defdxb5wfwig3"

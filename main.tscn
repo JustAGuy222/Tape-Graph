@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://cxlmr6tbaqtoi"]
+
+[ext_resource type="Script" uid="uid://bwyu2e053o1vy" path="res://Scripts/main.gd" id="1_272bh"]
+[ext_resource type="Script" uid="uid://br64eukxafepn" path="res://Scripts/tapeworm_spawner.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ddmdjliku7q4w" path="res://Assets/grid.png" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://defdxb5wfwig3" path="res://Scripts/Level.gd" id="2_5vw27"]
+[ext_resource type="PackedScene" uid="uid://cctxqq0jk5vk3" path="res://Scenes/game_over_gui.tscn" id="2_074og"]
+[ext_resource type="PackedScene" uid="uid://b1nvxv227uxvc" path="res://Scenes/tapeworm.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://vpn4c2ao8x0s" path="res://Scenes/transition.tscn" id="2_yaehf"]
+[ext_resource type="Resource" uid="uid://bcwc681s6eb83" path="res://Levels/Level1.tres" id="3_4c57u"]
+[ext_resource type="PackedScene" uid="uid://ct8bk8gb8jyv7" path="res://Scenes/intercepting_point_input.tscn" id="4_1bvp3"]
+[ext_resource type="Resource" uid="uid://dplxr1gxbebeg" path="res://Levels/Level2.tres" id="4_efxa6"]
+[ext_resource type="Resource" uid="uid://jbjl1ehkxfx8" path="res://Levels/Level3.tres" id="4_yaehf"]
+[ext_resource type="Texture2D" uid="uid://c8us2pgm4fc6p" path="res://Assets/point_highlight.png" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://dvnqfokxiu6sv" path="res://Scripts/point_highlight.gd" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://b0q56ldw0iqq0" path="res://Scenes/Particles/death_particles.tscn" id="6_ycdy4"]
+[ext_resource type="Resource" uid="uid://bloc011h08hp6" path="res://Levels/Level4.tres" id="7_lswn8"]
+[ext_resource type="Script" uid="uid://da8ufuqk0r3sj" path="res://Scripts/camera_fx.gd" id="7_vivmo"]
+[ext_resource type="Resource" uid="uid://oelvhwr57ayq" path="res://Levels/Level5.tres" id="8_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://pgrgx2hdyocr" path="res://Assets/grid_background.png" id="9_w48qg"]
+[ext_resource type="Resource" uid="uid://b57xpw52xp5xi" path="res://Levels/Level6.tres" id="9_xuqvo"]
+[ext_resource type="Resource" uid="uid://dorbp4p1ybf54" path="res://Levels/Level7.tres" id="10_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://dkcaa8nofp54j" path="res://Assets/slash.png" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://cgmk0tml41i60" path="res://Scenes/timer.tscn" id="11_efxa6"]
+[ext_resource type="Resource" uid="uid://ca78g1036yj6v" path="res://Levels/Level8.tres" id="11_kq58d"]
+[ext_resource type="Resource" uid="uid://c0xw58nvhctm" path="res://Levels/Level9.tres" id="12_seu75"]
+[ext_resource type="Resource" uid="uid://jwc3bpr886ek" path="res://Levels/Level10.tres" id="13_htxhm"]
+[ext_resource type="PackedScene" uid="uid://qoe14nw3cksv" path="res://Scenes/score_label.tscn" id="16_2cqfq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("5_7mycd")
+region = Rect2(0, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
+atlas = ExtResource("5_7mycd")
+region = Rect2(17, 0, 17, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ya6mu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kek77")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(0, 0, 13, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(13, 0, 13, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(26, 0, 13, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(39, 0, 13, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaehf"]
+atlas = ExtResource("11_dg77c")
+region = Rect2(52, 0, 13, 7)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1dyu2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycdy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vivmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cqfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaehf")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Main" type="Node2D" unique_id=1379911708]
+script = ExtResource("1_272bh")
+TransitionScene = ExtResource("2_yaehf")
+Levels = Array[ExtResource("2_5vw27")]([ExtResource("3_4c57u"), ExtResource("4_efxa6"), ExtResource("4_yaehf"), ExtResource("7_lswn8"), ExtResource("8_a6jrf"), ExtResource("9_xuqvo"), ExtResource("10_qsp4k"), ExtResource("11_kq58d"), ExtResource("12_seu75"), ExtResource("13_htxhm")])
+
+[node name="TapewormSpawner" type="Node2D" parent="." unique_id=1905103487]
+position = Vector2(-105, 44)
+script = ExtResource("1_ig7tw")
+TapewormScene = ExtResource("2_h2yge")
+Worm1Length = 70.0
+Slope1 = Vector2(2, 1)
+YIntercept1 = 3
+Worm2Length = 70.0
+Slope2 = Vector2(2, 4)
+YIntercept2 = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1178934848]
+position = Vector2(-17, 0)
+zoom = Vector2(6, 6)
+script = ExtResource("7_vivmo")
+
+[node name="InterceptingPointInput" parent="." unique_id=620779880 instance=ExtResource("4_1bvp3")]
+z_index = 1
+position = Vector2(-1, -30.000004)
+scale = Vector2(0.14238457, 0.13970557)
+
+[node name="Grid" type="Sprite2D" parent="." unique_id=743627933]
+z_index = -1
+texture_filter = 1
+position = Vector2(-61, 0)
+texture = ExtResource("2_0xm2m")
+
+[node name="GridBackground" type="Sprite2D" parent="." unique_id=1046930716]
+z_index = -2
+texture_filter = 1
+position = Vector2(-61, 0)
+texture = ExtResource("9_w48qg")
+
+[node name="PointHighlight" type="AnimatedSprite2D" parent="." unique_id=764418202]
+z_index = 1
+texture_filter = 1
+position = Vector2(-99.5, 38.5)
+sprite_frames = SubResource("SpriteFrames_ya6mu")
+frame_progress = 0.52518123
+script = ExtResource("6_272bh")
+DeathParticles = ExtResource("6_ycdy4")
+
+[node name="Slash" type="AnimatedSprite2D" parent="PointHighlight" unique_id=181556389]
+z_index = 2
+texture_filter = 1
+position = Vector2(0.50000054, -0.5)
+scale = Vector2(1.3076925, 1.2857143)
+sprite_frames = SubResource("SpriteFrames_1dyu2")
+frame = 4
+frame_progress = 1.0
+
+[node name="Timer" parent="." unique_id=1396956216 instance=ExtResource("11_efxa6")]
+z_index = 1
+offset_left = 21.0
+offset_top = -51.0
+offset_right = 52.0
+offset_bottom = -20.0
+
+[node name="ScoreLabel" parent="." unique_id=1871858121 instance=ExtResource("16_2cqfq")]
+z_index = 2
+offset_left = -105.0
+offset_top = -49.0
+offset_right = 219.0
+offset_bottom = 40.0
+scale = Vector2(0.05, 0.05)
+
+[node name="Boarder" type="Control" parent="." unique_id=833909380]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -113.0
+offset_top = -54.0
+offset_right = -73.0
+offset_bottom = -14.0
+
+[node name="ColorRect" type="ColorRect" parent="Boarder" unique_id=1200108493]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 114.0
+mouse_filter = 2
+color = Color(0.079360165, 0.032374162, 0.05889667, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Boarder" unique_id=805144307]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -12.0
+offset_right = 96.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.079360165, 0.032374162, 0.05889667, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Boarder" unique_id=1994898785]
+layout_mode = 0
+offset_left = 96.0
+offset_top = -12.0
+offset_right = 200.0
+offset_bottom = 114.0
+mouse_filter = 2
+color = Color(0.079360165, 0.032374162, 0.05889667, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Boarder" unique_id=1715822299]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 98.0
+offset_right = 96.0
+offset_bottom = 114.0
+mouse_filter = 2
+color = Color(0.079360165, 0.032374162, 0.05889667, 1)
+
+[node name="GameOverGUI" parent="." unique_id=1014581594 instance=ExtResource("2_074og")]
+visible = false
+z_index = 4
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.000002
+offset_right = -17.000002
+scale = Vector2(0.18, 0.18)

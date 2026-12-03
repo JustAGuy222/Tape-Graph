@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b0q56ldw0iqq0"]
+
+[sub_resource type="Curve" id="Curve_ikkvu"]
+_data = [Vector2(0, 0.74336284), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="DeathParticle" type="CPUParticles2D" unique_id=1058127701]
+amount = 16
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 50.0
+initial_velocity_max = 70.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_ikkvu")
+color = Color(0.54509807, 0.42352942, 0.28235295, 1)

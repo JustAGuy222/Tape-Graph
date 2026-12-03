@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b1aqkn48m5o8s"]
+
+[ext_resource type="Texture2D" uid="uid://lf4o1wbubnkd" path="res://Assets/menu_background.png" id="1_48xlc"]
+[ext_resource type="Script" uid="uid://c1vr7rty3arsw" path="res://Scripts/main_menu_control.gd" id="1_opfnp"]
+[ext_resource type="Texture2D" uid="uid://dwvsf7fjljtng" path="res://Assets/tape_graph_logo.png" id="2_1ehe0"]
+[ext_resource type="PackedScene" uid="uid://vpn4c2ao8x0s" path="res://Scenes/transition.tscn" id="2_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://cpmq3p64lxfvl" path="res://Assets/menu_tapeworm.png" id="3_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://ccfaju0lp4ys8" path="res://Assets/play_button_unselected.png" id="4_n45e2"]
+[ext_resource type="Texture2D" uid="uid://om0kfw85471b" path="res://Assets/play_button_selected.png" id="5_opfnp"]
+
+[node name="MainMenu" type="Node2D" unique_id=1578524757]
+script = ExtResource("1_opfnp")
+TransitionScene = ExtResource("2_cp0ys")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=471136245]
+modulate = Color(0.82772505, 0.5333188, 0.5483713, 1)
+texture_filter = 1
+position = Vector2(576.25, 324.24997)
+scale = Vector2(4.217949, 3.7427745)
+texture = ExtResource("1_48xlc")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1969068108]
+z_index = 1
+texture_filter = 1
+position = Vector2(376.5, 232.62498)
+scale = Vector2(3.58, 3.58)
+texture = ExtResource("2_1ehe0")
+
+[node name="Tapeworm" type="Sprite2D" parent="." unique_id=2122759981]
+texture_filter = 1
+position = Vector2(575.00006, 312)
+scale = Vector2(3.7, 3.7)
+texture = ExtResource("3_1ehe0")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=1764735335]
+texture_filter = 1
+offset_left = 208.0
+offset_top = 437.0
+offset_right = 521.0
+offset_bottom = 653.0
+texture_normal = ExtResource("4_n45e2")
+texture_pressed = ExtResource("5_opfnp")
+texture_hover = ExtResource("5_opfnp")
+stretch_mode = 4
+
+[node name="TransitionTimer" type="Timer" parent="." unique_id=817682764]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="timeout" from="TransitionTimer" to="." method="_on_transition_timer_timeout"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cprhiypo65e51"]
+
+[ext_resource type="Texture2D" uid="uid://c4o5mbn45foov" path="res://Assets/tapeworm_head.png" id="1_epfus"]
+
+[sub_resource type="Curve" id="Curve_iu654"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.52542377, 9.557556), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="WormHead" type="CPUParticles2D" unique_id=45126806]
+texture_filter = 1
+amount = 1
+texture = ExtResource("1_epfus")
+lifetime = 20.0
+speed_scale = 4.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 10)
+initial_velocity_min = 12.0
+initial_velocity_max = 12.0
+angle_max = 180.0
+angle_curve = SubResource("Curve_iu654")

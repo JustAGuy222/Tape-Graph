@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b1nvxv227uxvc"]
+
+[ext_resource type="Texture2D" uid="uid://imqigr24o7p1" path="res://Assets/tapeworm_body.png" id="1_sckxk"]
+[ext_resource type="Texture2D" uid="uid://c4o5mbn45foov" path="res://Assets/tapeworm_head.png" id="2_vkao6"]
+[ext_resource type="PackedScene" uid="uid://cprhiypo65e51" path="res://Scenes/Particles/worm_head_particle.tscn" id="3_iu654"]
+
+[node name="Tapeworm" type="Node2D" unique_id=409531837]
+rotation = -3.1409361
+
+[node name="Body" type="TextureRect" parent="." unique_id=1692980006]
+texture_filter = 1
+offset_left = -0.006565094
+offset_top = -9.999997
+offset_right = 4.9934354
+offset_bottom = 25.57726
+pivot_offset = Vector2(0, 10)
+texture = ExtResource("1_sckxk")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Head" type="TextureRect" parent="Body" unique_id=396455188]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.5
+offset_top = -9.0
+offset_right = 4.5
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(2, -12)
+texture = ExtResource("2_vkao6")
+stretch_mode = 2
+flip_v = true
+
+[node name="WormHead" parent="Body/Head" unique_id=45126806 instance=ExtResource("3_iu654")]
+position = Vector2(4.021008, 5.421427)
+emitting = false
+one_shot = true

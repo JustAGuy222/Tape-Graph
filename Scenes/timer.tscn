@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cgmk0tml41i60"]
+
+[ext_resource type="Texture2D" uid="uid://b70qir6k2upby" path="res://Assets/timer_background.png" id="1_ycw00"]
+[ext_resource type="Texture2D" uid="uid://clee773nlburw" path="res://Assets/timer_progress.png" id="2_4hjkw"]
+[ext_resource type="Script" uid="uid://btdqvv7f3uhrq" path="res://Scripts/timer.gd" id="3_4hjkw"]
+
+[node name="Timer" type="TextureProgressBar" unique_id=1396956216]
+texture_filter = 1
+offset_right = 18.0
+offset_bottom = 17.0
+step = 0.1
+value = 3.0
+fill_mode = 5
+texture_under = ExtResource("1_ycw00")
+texture_progress = ExtResource("2_4hjkw")
+script = ExtResource("3_4hjkw")
+
+[node name="Timer" type="Timer" parent="." unique_id=709102753]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

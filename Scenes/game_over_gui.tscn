@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://cctxqq0jk5vk3"]
+
+[ext_resource type="FontFile" uid="uid://dhfc8ontnff4v" path="res://Assets/editundo.ttf" id="1_t3wf8"]
+[ext_resource type="PackedScene" uid="uid://qoe14nw3cksv" path="res://Scenes/score_label.tscn" id="2_2xl1l"]
+[ext_resource type="Script" uid="uid://ck0bxuocgsfm8" path="res://Scripts/retry_button.gd" id="3_2xl1l"]
+[ext_resource type="Script" uid="uid://d7aqcoa2hm7x" path="res://Scripts/high_score_display.gd" id="3_27on6"]
+[ext_resource type="PackedScene" uid="uid://vpn4c2ao8x0s" path="res://Scenes/transition.tscn" id="4_ab0xi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya6mu"]
+bg_color = Color(0, 0, 0, 0.7529412)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1dyu2"]
+bg_color = Color(0, 0, 0, 0.3764706)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikkvu"]
+bg_color = Color(0, 0, 0, 0.7411765)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="GameOverGUI" type="Control" unique_id=1014581594]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=307246498]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -552.0
+offset_top = -304.0
+offset_right = 552.0
+offset_bottom = 304.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ya6mu")
+
+[node name="Gameover" type="Label" parent="." unique_id=2113184810]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -271.0
+offset_right = 363.0
+offset_bottom = -139.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_t3wf8")
+theme_override_font_sizes/font_size = 150
+text = "GAME OVER!"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1822870211]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.5
+offset_top = -122.0
+offset_right = 380.5
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreLabel" parent="." unique_id=1871858121 instance=ExtResource("2_2xl1l")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.0
+offset_top = -84.5
+offset_right = 165.0
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 70
+horizontal_alignment = 1
+
+[node name="HighScore" type="Label" parent="." unique_id=1533912917]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -10.0
+offset_right = 198.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_t3wf8")
+theme_override_font_sizes/font_size = 70
+text = "High Score: "
+horizontal_alignment = 1
+script = ExtResource("3_27on6")
+
+[node name="Retry" type="Button" parent="." unique_id=1587399040]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -219.0
+offset_top = 84.0
+offset_right = 203.0
+offset_bottom = 236.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_t3wf8")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_1dyu2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ikkvu")
+text = "Retry"
+script = ExtResource("3_2xl1l")
+TransitionScene = ExtResource("4_ab0xi")
+
+[node name="TransitionTimer" type="Timer" parent="." unique_id=2048580474]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="pressed" from="Retry" to="Retry" method="_on_pressed"]
+[connection signal="timeout" from="TransitionTimer" to="Retry" method="_on_transition_timer_timeout"]
